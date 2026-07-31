@@ -4,6 +4,9 @@ const players = [
     name: "Harlocke1",
     tag: "#LAN",
     champions: ["Vladimir", "Lee Sin", "Swain", "Ornn", "Udyr", "Yone"],
+    signatureChampion: "Vladimir",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Vladimir_0.jpg",
     number: "01",
   },
   {
@@ -11,6 +14,9 @@ const players = [
     name: "The Silent Øne",
     tag: "#DPS",
     champions: ["Master Yi", "Bel'Veth", "Briar"],
+    signatureChampion: "Master Yi",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/MasterYi_0.jpg",
     number: "02",
   },
   {
@@ -18,6 +24,9 @@ const players = [
     name: "Underdog 赤",
     tag: "#Moon",
     champions: ["Kassadin", "Zed", "Ahri", "Sylas"],
+    signatureChampion: "Kassadin",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kassadin_0.jpg",
     number: "03",
   },
   {
@@ -25,6 +34,9 @@ const players = [
     name: "Crost07",
     tag: "#LAN",
     champions: ["Kai'Sa", "Zeri", "Ezreal", "Caitlyn", "Jinx", "Lucian", "Smolder"],
+    signatureChampion: "Kai'Sa",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
     number: "04",
   },
   {
@@ -32,6 +44,9 @@ const players = [
     name: "kirndol",
     tag: "#LAN",
     champions: ["Pantheon", "Malzahar", "Braum", "Malphite", "Amumu", "Sion", "Milio", "Lulu", "Thresh"],
+    signatureChampion: "Pantheon",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Pantheon_0.jpg",
     number: "05",
   },
 ];
@@ -94,7 +109,14 @@ export default function Home() {
                 <span>{player.number}</span>
                 <b>{player.role}</b>
               </div>
-              <div className="player-mark">{player.role.slice(0, 1)}</div>
+              <div className="player-mark">
+                <span aria-hidden="true">{player.role.slice(0, 1)}</span>
+                <img
+                  src={player.signatureImage}
+                  alt={`${player.signatureChampion}, campeón principal de ${player.name}`}
+                />
+                <small>{player.signatureChampion}</small>
+              </div>
               <h3>{player.name}</h3>
               <p>{player.tag}</p>
               <a href={`#champ-${player.number}`}>VER CHAMPION POOL <span>→</span></a>
