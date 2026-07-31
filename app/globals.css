@@ -175,7 +175,7 @@ h1 span { color: var(--red); display: block; font-size: .58em; line-height: 1; l
 h2 em { color: var(--red); font-style: normal; }
 .section-heading p { color: var(--muted); line-height: 1.7; max-width: 470px; }
 .team { background: #0a0a0c; }
-.player-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.player-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .player-card {
   min-height: 390px;
   background: linear-gradient(145deg, #151519, #0b0b0d);
@@ -313,7 +313,6 @@ footer p, footer > a:last-child { color: var(--muted); font-size: 12px; letter-s
   .hero-content { width: 75vw; }
   .hero-art { left: 20%; opacity: .65; }
   .player-grid { grid-template-columns: repeat(2, 1fr); }
-  .player-card:last-child { grid-column: span 2; min-height: 300px; }
   .matches { grid-template-columns: 1fr; }
 }
 
