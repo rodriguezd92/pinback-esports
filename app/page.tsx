@@ -49,6 +49,18 @@ const players = [
       "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Pantheon_0.jpg",
     number: "05",
   },
+  {
+    role: "JUNGLE",
+    rosterLabel: "JUNGLE · SUPLENTE",
+    name: "lil father",
+    tag: "#capi",
+    champions: ["Qiyana", "Talon", "Sylas", "Ekko", "Master Yi"],
+    signatureChampion: "Qiyana",
+    signatureImage:
+      "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Qiyana_0.jpg",
+    number: "06",
+    substitute: true,
+  },
 ];
 
 const nav = [
@@ -85,7 +97,7 @@ export default function Home() {
           </a>
         </div>
         <div className="role-rail" aria-label="Los cinco roles de Pinback">
-          {players.map((player) => (
+          {players.filter((player) => !player.substitute).map((player) => (
             <a href={`#player-${player.number}`} key={player.role}>
               <span>{player.number}</span>
               <strong>{player.role}</strong>
@@ -97,7 +109,7 @@ export default function Home() {
       </section>
 
       <section className="team section" id="equipo">
-        <div className="section-kicker">ROSTER ACTIVO</div>
+        <div className="section-kicker">ROSTER DEL EQUIPO</div>
         <div className="section-heading">
           <h2>CINCO ROLES.<br /><em>UNA IDENTIDAD.</em></h2>
           <p>Conoce a los jugadores detrás de Pinback y los campeones que definen su estilo dentro de la Grieta.</p>
@@ -107,7 +119,7 @@ export default function Home() {
             <article className="player-card" id={`player-${player.number}`} key={player.name}>
               <div className="card-top">
                 <span>{player.number}</span>
-                <b>{player.role}</b>
+                <b>{player.rosterLabel ?? player.role}</b>
               </div>
               <div className="player-mark">
                 <span aria-hidden="true">{player.role.slice(0, 1)}</span>
@@ -136,7 +148,7 @@ export default function Home() {
             <article id={`champ-${player.number}`} key={player.name}>
               <div className="champ-player">
                 <span>{player.number}</span>
-                <div><small>{player.role}</small><h3>{player.name}</h3></div>
+                <div><small>{player.rosterLabel ?? player.role}</small><h3>{player.name}</h3></div>
               </div>
               <div className="pills">
                 {player.champions.map((champion, index) => (
